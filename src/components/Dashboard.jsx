@@ -51,8 +51,33 @@ export default function Dashboard() {
   }, []);
 
   const calculateStreak = (heat) => {
-    // Simple mock streak logic for UI purposes
-    return heat.length > 0 ? 1 : 0;
+    if (!heat || heat.length === 0) return 0;
+    const dates = heat.map(h => h.date).sort((a, b) => new Date(b) - new Date(a));
+    
+    let streak = 0;
+    let currentDate = new Date();
+    currentDate.setHours(0, 0, 0, 0);
+    
+    const todayStr = format(currentDate, 'yyyy-MM-dd');
+    const yesterdayDate = subDays(currentDate, 1);
+    const yesterdayStr = format(yesterdayDate, 'yyyy-MM-dd');
+    
+    if (!dates.includes(todayStr) && !dates.includes(yesterdayStr)) {
+        return 0; // No practice today or yesterday
+    }
+    
+    let checkDate = dates.includes(todayStr) ? currentDate : yesterdayDate;
+    
+    for (let i = 0; i < 365; i++) {
+        const checkStr = format(checkDate, 'yyyy-MM-dd');
+        if (dates.includes(checkStr)) {
+            streak++;
+            checkDate = subDays(checkDate, 1);
+        } else {
+            break;
+        }
+    }
+    return streak;
   };
 
   return (
@@ -72,16 +97,18 @@ export default function Dashboard() {
 
       <div className="card">
         <h2 className="card-title"><Activity size={20} /> Practice Heatmap</h2>
-        <div style={{ marginTop: '1rem' }}>
-          <CalendarHeatmap
-            startDate={subDays(new Date(), 90)}
-            endDate={new Date()}
-            values={heatmapData}
-            classForValue={(value) => {
-              if (!value || value.count === 0) return 'color-empty';
-              return `color-scale-${Math.min(value.count, 4)}`;
-            }}
-          />
+        <div style={{ marginTop: '1rem', overflowX: 'auto', paddingBottom: '0.5rem' }}>
+          <div style={{ minWidth: '600px' }}>
+            <CalendarHeatmap
+              startDate={subDays(new Date(), 90)}
+              endDate={new Date()}
+              values={heatmapData}
+              classForValue={(value) => {
+                if (!value || value.count === 0) return 'color-empty';
+                return `color-scale-${Math.min(value.count, 4)}`;
+              }}
+            />
+          </div>
         </div>
       </div>
 

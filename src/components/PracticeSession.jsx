@@ -139,7 +139,7 @@ export default function PracticeSession() {
       <div className="card" style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <h3 className="card-title">Pronunciation Practice</h3>
         
-        <div style={{ display: 'flex', alignItems: 'center', gap: '2rem', margin: '2rem 0' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', margin: '2rem 0', width: '100%', justifyContent: 'center', flexWrap: 'wrap' }}>
           {!isRecording && !audioUrl && (
             <button className="record-btn" onClick={startRecording}>
               <Mic size={32} />
@@ -153,11 +153,11 @@ export default function PracticeSession() {
           )}
 
           {audioUrl && !isRecording && (
-            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center', maxWidth: '100%' }}>
               <button className="btn btn-secondary btn-icon" onClick={() => { setAudioUrl(null); setAudioBlob(null); setRecordTime(0); }} title="Record Again">
                 <RotateCcw size={24} />
               </button>
-              <audio src={audioUrl} controls style={{ height: '40px' }} />
+              <audio src={audioUrl} controls style={{ height: '40px', maxWidth: '100%' }} />
             </div>
           )}
         </div>
